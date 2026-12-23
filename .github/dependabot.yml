@@ -23,3 +23,7 @@ updates:
       - /template
     schedule:
       interval: weekly
+    # One PR for both Dockerfiles: TestGoVersionsAgree wants the same image in the two.
+    groups:
+      images:
+        patterns: ["*"]
