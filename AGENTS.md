@@ -67,7 +67,7 @@ This file sets the operating rules for agents (Copilot, Claude, other AI tools) 
 
 ## graphify
 
-This repo does **not have** a knowledge graph yet. If structural navigation is needed (it is a small repo: ~700 lines of Go + the TS extension), generate it with `graphify build .` and then:
+This repo does **not have** a knowledge graph yet. If structural navigation is needed (it is a small repo: ~850 lines of Go without the tests, plus the TS extension), generate it with `graphify build .` and then:
 
 - `graphify query "<question>"` for questions about the code, `graphify path "<A>" "<B>"` for relations, `graphify explain "<concept>"` for specific concepts — they return a scoped subgraph, much smaller than `GRAPH_REPORT.md` or raw grep.
 - `graphify-out/wiki/index.md` for broad navigation, `GRAPH_REPORT.md` only for an architectural review.
