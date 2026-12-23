@@ -447,11 +447,16 @@ The example module's store tested against MySQL (or PostgreSQL) with `testcontai
 
 ### `toolchain-current` — Go 1.22 and `alpine:3.20` are end of life: move to supported versions
 
-- **status**: open
+- **status**: done
 - **priority**: medium
 - **labels**: go, template, github_actions
 - **milestone**: v1.1 — Production ready
 - **ref**: [audit-2026-11-06.md](audit-2026-11-06.md)
+
+> **CLOSED**: minimum Go 1.26 (`go.mod`, `go.mod.tpl`), CI on 1.26 and 1.27, images on
+> `golang:1.27-alpine` and `alpine:3.24`. Instead of teaching Renovate the templates, Renovate is off:
+> it duplicated Dependabot, which now also reads `template/Dockerfile`. No bot reads `go.mod.tpl`, so
+> `TestGoVersionsAgree` fails when the places drift apart.
 
 Go 1.22 is unsupported since February 2025; the CI matrix (1.22–1.24) is entirely unsupported;
 `alpine:3.20` is since April 2026. Align the 4 places of the Go version (`go.mod`, `Dockerfile`,

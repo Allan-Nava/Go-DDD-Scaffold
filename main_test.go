@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -198,4 +199,31 @@ func TestGeneratedGitignoreCoversSecretsAndBuildOutput(t *testing.T) {
 	for _, pattern := range []string{"bin/", "env/.env.*", "!env/.env.example"} {
 		assert.Contains(t, string(gitignore), pattern+"\n")
 	}
+}
+
+// The Go version lives in five files that no single tool updates together. The
+// minimum is the oldest version CI tests; the images use the newest one.
+func TestGoVersionsAgree(t *testing.T) {
+	find := func(path, pattern string) string {
+		t.Helper()
+		content, err := os.ReadFile(path)
+		require.NoError(t, err)
+		match := regexp.MustCompile(pattern).FindSubmatch(content)
+		require.NotNil(t, match, "no Go version found in %s", path)
+		return string(match[1])
+	}
+
+	const workflow = ".github/workflows/go.yml"
+	oldest := find(workflow, `go-version: \[ '(\d+\.\d+)\.x'`)
+	newest := find(workflow, `go-version: \[.*'(\d+\.\d+)\.x' \]`)
+
+	for _, path := range []string{"go.mod", "template/go.mod.tpl"} {
+		assert.Equal(t, oldest, find(path, `(?m)^go (\d+\.\d+)`), path)
+	}
+	for _, path := range []string{"Dockerfile", "template/Dockerfile"} {
+		assert.Equal(t, newest, find(path, `(?m)^FROM golang:(\d+\.\d+)-alpine`), path)
+	}
+	assert.Equal(t,
+		find("Dockerfile", `(?m)^FROM alpine:(\S+)`),
+		find("template/Dockerfile", `(?m)^FROM alpine:(\S+)`), "runtime image")
 }

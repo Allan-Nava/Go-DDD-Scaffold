@@ -9,11 +9,17 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: /extensions/vscode
     schedule:
       interval: weekly
   - package-ecosystem: docker
-    directory: /
+    # /template is the Dockerfile of the generated project.
+    directories:
+      - /
+      - /template
     schedule:
       interval: weekly

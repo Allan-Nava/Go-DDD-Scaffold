@@ -176,7 +176,7 @@ make backlog-sync          # dry-run of the issue sync
 make backlog-sync-apply    # apply it
 ```
 
-The sync only ever touches issues carrying the `backlog-sync` label, so Renovate,
+The sync only ever touches issues carrying the `backlog-sync` label, so
 Dependabot and third-party reports are never read or closed.
 
 ## VSCode extension
