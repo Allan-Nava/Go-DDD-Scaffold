@@ -65,7 +65,7 @@ jobs:
           cache: true
       # v9: v6 only supports golangci-lint v1 and rejects our v2 config
       # ("golangci-lint v2 is not supported by golangci-lint-action v6").
-      - uses: golangci/golangci-lint-action@v9
+      - uses: golangci/golangci-lint-action@v10
         with:
           version: v2.12.2
 
